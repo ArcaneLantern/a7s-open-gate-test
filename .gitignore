@@ -1,0 +1,13 @@
+# Local and never published.
+logs/
+.adb_home/
+platform-tools/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

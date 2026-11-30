@@ -1,0 +1,4 @@
+# Git must store every file byte for byte: no line-ending conversion.
+# tool/a7s_poke is a binary, the Windows launchers keep their CRLF, the shell scripts keep their LF, and the SHA256SUMS file
+# is checked against these exact bytes.
+* -text

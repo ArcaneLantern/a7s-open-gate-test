@@ -1,0 +1,8 @@
+# A7S open gate, stage 1: force the 3:2 image aspect on every movie entry. ILCE-7S firmware 3.20 only.
+# One write: the instruction at 0x437b6fac in mode-change handler 0x437b65a0, `ldr r1,[r3,#0x24]` (59 6a),
+# becomes `movs r1,#2` (02 21). Every movie entry then copies image aspect 2 (3:2) instead of the application's 16:9 request,
+# so the processing window is 3299x2384 (3:2 at about 1.185x crop, at x = 306) inside the stock 3912x2384 movie canvas.
+# apply = write 0221 if the site holds 596a, else nothing. restore = write 596a back if the site holds 0221.
+# The helper (tool/a7s_poke) reads only the lines starting with `w`: address, original bytes, new bytes.
+# Provenance: the same write as aspectcode_24p.plan of the a7s_map research folder (run on a camera 2026-11-15); comments rewritten.
+w 0x437b6fac 596a 0221
